@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PinSignal — Privacy Policy</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 2rem; line-height: 1.6; color: #222; }
+      header, main, footer { max-width: 900px; margin: 0 auto; }
+      h1, h2, h3 { margin: 0 0 0.5rem; }
+      p, li { margin: 0.3rem 0; }
+      a { color: #0b5fff; }
+      code { background: #f4f4f4; padding: 0 0.2rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>PinSignal — Privacy Policy</h1>
+      <p>Effective date: November 15, 2026</p>
+      <p>PinSignal is published by <strong>Apps by Jackson</strong>. Contact: <a href="mailto:kwabe.g@gmail.com">kwabe.g@gmail.com</a>.</p>
+    </header>
+    <main>
+      <h2>What PinSignal does</h2>
+      <p>PinSignal scans only the Pinterest pin cards currently visible on a supported page, and only after you click the extension and choose <em>Scan visible pins</em>. PinSignal does not automatically scan pages, does not crawl in the background, and does not use the Pinterest API.</p>
+
+      <h2>What data is stored locally</h2>
+      <p>On your device, in Chrome’s extension storage (<code>chrome.storage.local</code>), PinSignal stores:</p>
+      <ul>
+        <li>Pin ID and canonical Pinterest URL</li>
+        <li>Pin title and image URL (if validated)</li>
+        <li>Publication date (when visible)</li>
+        <li>Latest visible save count and its precision</li>
+        <li>Per-pin observation timestamps and counts for your own scans</li>
+        <li>Watchlist membership (which pins you have starred)</li>
+      </ul>
+      <p>This pin history and watchlist data never leaves your device and is never sent to Apps by Jackson or to Freemius.</p>
+
+      <h2>What is sent to Freemius</h2>
+      <p>PinSignal Pro uses license keys from Freemius, the merchant of record for payments. When you activate, validate, or deactivate a license, the extension contacts <code>api.freemius.com</code> and sends:</p>
+      <ul>
+        <li>Your license key (from your purchase email)</li>
+        <li>An install identifier (assigned by Freemius)</li>
+        <li>A random device uid and a short device title (e.g., “PinSignal on Chrome”) for your Freemius customer portal</li>
+      </ul>
+      <p>No pin titles, save counts, URLs, observation history, or watchlist data are sent to Freemius.</p>
+      <p>Freemius handles checkout, subscription management, sales tax and VAT, and the customer portal.</p>
+
+      <h2>Data sale, ads, and tracking</h2>
+      <p>PinSignal does not sell data. There is no advertising, analytics, tracking, or fingerprinting in the extension.</p>
+
+      <h2>Deletion and pruning</h2>
+      <p>The Settings page shows your stored counts and lets you:</p>
+      <ul>
+        <li>Apply retention (30 days, up to 50 observations per pin, up to 2,000 pins)</li>
+        <li>Delete all saved PinSignal data from this device</li>
+      </ul>
+      <p>Uninstalling the extension normally removes its local storage, subject to Chrome’s behavior.</p>
+
+      <h2>Contact</h2>
+      <p>Questions? Email <a href="mailto:kwabe.g@gmail.com">kwabe.g@gmail.com</a>.</p>
+    </main>
+    <footer>
+      <p>&copy; 2026 Apps by Jackson.</p>
+    </footer>
+  </body>
+  </html>
+

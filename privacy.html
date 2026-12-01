@@ -16,20 +16,21 @@
   <body>
     <header>
       <h1>PinSignal — Privacy Policy</h1>
-      <p>Effective date: November 15, 2026</p>
+      <p>Effective date: December 1, 2026</p>
       <p>PinSignal is published by <strong>Apps by Jackson</strong>. Contact: <a href="mailto:kwabe.g@gmail.com">kwabe.g@gmail.com</a>.</p>
     </header>
     <main>
       <h2>What PinSignal does</h2>
       <p>PinSignal scans only the Pinterest pin cards currently visible on a supported page, and only after you click the extension and choose <em>Scan visible pins</em>. PinSignal does not automatically scan pages, does not crawl in the background, and does not use the Pinterest API.</p>
+      <p>Pinterest no longer prints save counts on pin cards, so PinSignal reads them from pin data that Pinterest’s own page has already loaded in your tab, including pins you have scrolled to. From that data it reads only the pin ID, save count, publication date and whether the pin is a repin, and keeps them only in that tab’s memory. PinSignal makes no extra requests to Pinterest, and none of this is saved unless you scan. When you scan, only the pins on the page you chose to scan are saved.</p>
 
       <h2>What data is stored locally</h2>
       <p>On your device, in Chrome’s extension storage (<code>chrome.storage.local</code>), PinSignal stores:</p>
       <ul>
         <li>Pin ID and canonical Pinterest URL</li>
         <li>Pin title and image URL (if validated)</li>
-        <li>Publication date (when visible)</li>
-        <li>Latest visible save count and its precision</li>
+        <li>Publication date of original pins (not repins), from pin data Pinterest already loaded in your tab</li>
+        <li>Latest save count and its precision, from pin data Pinterest already loaded in your tab</li>
         <li>Per-pin observation timestamps and counts for your own scans</li>
         <li>Watchlist membership (which pins you have starred)</li>
       </ul>

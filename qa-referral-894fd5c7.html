@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="origin"><meta name="viewport" content="width=device-width"><title>PinSignal referral test</title><main><h1>PinSignal referral test</h1><p id="setup">No test link provided.</p><a id="referral" hidden>Open the PinSignal Chrome listing</a></main><script>
+const id = location.hash.slice(1);
+if (/^[0-9]{5,15}$/.test(id)) {
+  const link = document.getElementById('referral');
+  link.href = 'https://r.freemius.com/45031/' + id + '/';
+  link.hidden = false;
+  document.getElementById('setup').hidden = true;
+  history.replaceState(null, '', location.pathname);
+}
+</script></html>

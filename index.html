@@ -3,41 +3,381 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PinSignal — Local Pinterest rankings</title>
+    <title>PinSignal: Local Pinterest Pin Rankings for Chrome</title>
+    <meta name="description" content="PinSignal is a Chrome extension that shows simple, local rankings from the Pinterest pin cards you choose to scan: Most Saved (Free), plus Top Performing and Trending with Pro." />
+    <link rel="icon" href="assets/icon-128.png" type="image/png" />
+    <meta property="og:title" content="PinSignal: Spot the pins gaining attention" />
+    <meta property="og:description" content="Local Pinterest rankings from the pins you choose to scan. Most Saved is free; Top Performing and Trending come with Pro." />
+    <meta property="og:image" content="assets/01-most-saved.png" />
+    <meta property="og:type" content="website" />
     <style>
-      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 2rem; line-height: 1.5; color: #222; }
-      header, main, footer { max-width: 900px; margin: 0 auto; }
-      h1, h2 { margin: 0 0 0.5rem; }
-      .lede { color: #444; margin-top: 0; }
-      a { color: #0b5fff; }
+      :root {
+        --navy: #17324d;
+        --navy-2: #214d70;
+        --teal: #14b8a6;
+        --teal-bright: #2dd4bf;
+        --bg: #f7fafc;
+        --surface: #ffffff;
+        --text: #15202b;
+        --muted: #5f6b76;
+        --border: #dce4ea;
+        --radius: 16px;
+        --shadow: 0 18px 40px -20px rgba(23, 50, 77, 0.35);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: var(--navy-2); }
+      .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+      h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0; }
+      h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -0.02em; }
+      h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); letter-spacing: -0.01em; }
+      h3 { font-size: 1.1rem; }
+      p { margin: 0; }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0f766e;
+        background: rgba(20, 184, 166, 0.12);
+        border-radius: 999px;
+        padding: 0.25rem 0.75rem;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.85rem 1.4rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+        border: 2px solid transparent;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+      .btn-primary { background: var(--teal); color: var(--navy); box-shadow: 0 10px 24px -12px rgba(20, 184, 166, 0.9); }
+      .btn-primary:hover { background: var(--teal-bright); }
+      .btn-secondary { background: #fff; color: var(--navy); border-color: var(--navy); }
+      .btn-light { background: #fff; color: var(--navy); }
+      .btn svg { width: 20px; height: 20px; flex: none; }
+
+      /* Header */
+      .site-header { position: sticky; top: 0; z-index: 10; background: rgba(247, 250, 252, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+      .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; }
+      .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.25rem; }
+      .brand img { width: 36px; height: 36px; }
+      .brand .sig { color: var(--teal); }
+      .site-nav { display: flex; align-items: center; gap: 1.25rem; }
+      .site-nav a:not(.btn) { text-decoration: none; color: var(--navy); font-weight: 600; }
+      .site-nav .btn { padding: 0.55rem 1rem; font-size: 0.95rem; }
+
+      /* Hero */
+      .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 4rem); background: radial-gradient(900px 400px at 85% 0%, rgba(20, 184, 166, 0.16), transparent 60%), var(--bg); }
+      .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+      .hero p.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); margin-top: 1.1rem; max-width: 34rem; }
+      .hero h1 { margin-top: 1rem; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+      .hero-points { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; color: var(--muted); font-size: 0.95rem; }
+      .hero-points li::before { content: "✓"; color: var(--teal); font-weight: 800; margin-right: 0.4rem; }
+      .shot { border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); background: #fff; }
+
+      /* Sections */
+      section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+      .section-head { max-width: 42rem; margin-bottom: 2rem; }
+      .section-head p { color: var(--muted); margin-top: 0.6rem; font-size: 1.05rem; }
+
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: step; }
+      .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+      .step .num { counter-increment: step; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; margin-bottom: 0.9rem; }
+      .step .num::before { content: counter(step); }
+      .step p { color: var(--muted); margin-top: 0.4rem; }
+
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+      .card .tag { align-self: flex-start; font-size: 0.75rem; font-weight: 700; border-radius: 999px; padding: 0.15rem 0.6rem; }
+      .tag-free { background: rgba(20, 184, 166, 0.15); color: #0f766e; }
+      .tag-pro { background: var(--navy); color: #fff; }
+      .card p { color: var(--muted); }
+      .card .icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(23, 50, 77, 0.06); font-size: 1.3rem; }
+
+      .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+      .gallery figure { margin: 0; }
+      .gallery figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+
+      .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+      .checklist { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.6rem; }
+      .checklist li { padding-left: 1.8rem; position: relative; color: var(--muted); }
+      .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 800; }
+
+      .pro-band { background: var(--surface); border-block: 1px solid var(--border); }
+      .pro-price { font-size: 1.15rem; color: var(--navy); font-weight: 700; margin-top: 1rem; }
+
+      /* Affiliate */
+      .affiliate { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #e6eef5; }
+      .affiliate h2 { color: #fff; }
+      .affiliate .eyebrow { color: #99f6e4; background: rgba(45, 212, 191, 0.16); }
+      .affiliate .section-head p { color: #c9d8e6; }
+      .aff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2rem; }
+      .aff-card { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius); padding: 1.4rem; }
+      .aff-card strong { display: block; font-size: 1.6rem; color: var(--teal-bright); margin-bottom: 0.3rem; }
+      .aff-how { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius); padding: 1.4rem 1.6rem; margin-bottom: 1.6rem; max-width: 46rem; }
+      .aff-how h3 { color: #fff; margin-bottom: 0.6rem; }
+      .aff-how ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+      .aff-link { color: #99f6e4; }
+      .aff-note { margin-top: 1rem; font-size: 0.9rem; color: #b7c8d8; }
+
+      /* Footer */
+      footer { background: #0f2236; color: #c9d8e6; padding: 2.5rem 0; font-size: 0.95rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+      footer a { color: #e6eef5; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+      .disclaimer { flex-basis: 100%; color: #8fa4b8; font-size: 0.85rem; margin-top: 0.5rem; }
+
+      @media (max-width: 900px) {
+        .hero .wrap, .split { grid-template-columns: 1fr; }
+        .steps, .features, .aff-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 600px) {
+        .steps, .features, .aff-grid, .gallery { grid-template-columns: 1fr; }
+        .site-nav a:not(.btn) { display: none; }
+        .cta-row .btn { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
     </style>
   </head>
   <body>
-    <header>
-      <h1>PinSignal</h1>
-      <p class="lede">Local Pinterest rankings — Most Saved, Top Performing, and Trending — based on the pin cards you choose to scan.</p>
-      <p>By <strong>Apps by Jackson</strong>.</p>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="PinSignal home">
+          <img src="assets/icon-128.png" alt="" width="36" height="36" />
+          <span>Pin<span class="sig">Signal</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#affiliate">Affiliates</a>
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">Add to Chrome</a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <h2>How it works</h2>
-      <ul>
-        <li>Click the extension and choose <em>Scan visible pins</em> on supported Pinterest pages.</li>
-        <li>PinSignal stores pin titles, canonical URLs, image URLs, publication dates, save counts, and observation timestamps locally in <code>chrome.storage.local</code>.</li>
-        <li>The dashboard shows local rankings. No Pinterest API calls, no automatic scanning, and no background crawl.</li>
-      </ul>
-      <h2>Pro features</h2>
-      <ul>
-        <li>Top Performing and Trending rankings</li>
-        <li>CSV export</li>
-        <li>Advanced filters</li>
-        <li>Keyword hints (computed locally)</li>
-        <li>Watchlist history view</li>
-      </ul>
-      <p><a href="./privacy.html">Privacy policy</a> · <a href="./support.html">Support</a></p>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">Chrome extension for Pinterest</span>
+            <h1>Spot the pins gaining attention.</h1>
+            <p class="lede">PinSignal shows simple, local rankings from the Pinterest pin cards you choose to scan: Most Saved for free, plus Top Performing and Trending with Pro.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">
+                Add to Chrome
+              </a>
+              <a class="btn btn-secondary" href="#affiliate">Earn 30% as an affiliate</a>
+            </div>
+            <ul class="hero-points">
+              <li>Only scans when you click</li>
+              <li>Data stays on your device</li>
+              <li>No Pinterest API</li>
+            </ul>
+          </div>
+          <img class="shot" src="assets/01-most-saved.png" width="1280" height="800" alt="PinSignal dashboard showing a Most Saved ranking of scanned pins with save counts and publish dates" />
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">How it works</span>
+            <h2>Three steps, all under your control</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="num" aria-hidden="true"></span>
+              <h3>Scan visible pins</h3>
+              <p>Open a supported Pinterest page, click the PinSignal icon and choose “Scan visible pins”.</p>
+            </div>
+            <div class="step">
+              <span class="num" aria-hidden="true"></span>
+              <h3>Saved on your device</h3>
+              <p>PinSignal reads only the pin cards currently visible and saves the observations on your device. Save counts and publish dates come from pin data Pinterest has already loaded in your tab, including pins you scroll to.</p>
+            </div>
+            <div class="step">
+              <span class="num" aria-hidden="true"></span>
+              <h3>See your rankings</h3>
+              <p>Open the dashboard to see your rankings. There’s no automatic scanning and no background crawl.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" style="background:#fff; border-block:1px solid var(--border);">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Features</span>
+            <h2>Rankings and tools for the pins you scan</h2>
+            <p>Most Saved and starring pins are free. The rest come with PinSignal Pro.</p>
+          </div>
+          <div class="features">
+            <article class="card">
+              <span class="tag tag-free">Free</span>
+              <h3>Most Saved</h3>
+              <p>Pins with the highest save counts, ranked at a glance.</p>
+            </article>
+            <article class="card">
+              <span class="tag tag-pro">Pro</span>
+              <h3>Top Performing</h3>
+              <p>Saves per day since the pin was published.</p>
+            </article>
+            <article class="card">
+              <span class="tag tag-pro">Pro</span>
+              <h3>Trending</h3>
+              <p>The biggest increases between your own repeated scans. Trending needs repeated scans of the same pins at least 12 hours apart (up to 14 days).</p>
+            </article>
+            <article class="card">
+              <span class="tag tag-pro">Pro</span>
+              <h3>Min/max save filters</h3>
+              <p>Narrow your rankings to pins within a save-count range.</p>
+            </article>
+            <article class="card">
+              <span class="tag tag-pro">Pro</span>
+              <h3>CSV export</h3>
+              <p>Export your rankings to a CSV file.</p>
+            </article>
+            <article class="card">
+              <span class="tag tag-pro">Pro</span>
+              <h3>Keyword hints</h3>
+              <p>Common words from the titles of your top pins, computed locally (not search volume).</p>
+            </article>
+            <article class="card">
+              <span class="tag tag-free">Free to star</span>
+              <h3>Watchlist</h3>
+              <p>Star pins for free. Pro adds a watchlist history view for the pins you star.</p>
+            </article>
+            <article class="card">
+              <span class="tag tag-free">Free</span>
+              <h3>Settings and privacy controls</h3>
+              <p>Prune older history or delete all saved PinSignal data from your device at any time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Inside PinSignal</span>
+            <h2>A clear dashboard for your scanned pins</h2>
+          </div>
+          <div class="gallery">
+            <figure>
+              <img class="shot" src="assets/02-trending.png" width="1280" height="800" loading="lazy" alt="Trending ranking showing save increases between the user's own observations" />
+              <figcaption>Trending: increases between your own observations.</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="assets/03-filters-and-csv.png" width="1280" height="800" loading="lazy" alt="Dashboard toolbar with sort, min and max saves filters and CSV export" />
+              <figcaption>Pro adds min/max save filters and CSV export.</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="assets/04-keywords-and-watchlist.png" width="1280" height="800" loading="lazy" alt="Watchlist history and keyword hint chips" />
+              <figcaption>Keyword hints and a watchlist for starred pins.</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="assets/05-privacy.png" width="1280" height="800" loading="lazy" alt="Settings and privacy page with stored data summary" />
+              <figcaption>Private by design: your data stays on your device.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="pro-band">
+        <div class="wrap split">
+          <div>
+            <span class="eyebrow">Privacy</span>
+            <h2>Your pin history never leaves your device</h2>
+            <ul class="checklist">
+              <li>Your pin history and watchlist stay on your device (chrome.storage.local) and are never sent anywhere.</li>
+              <li>PinSignal makes no extra requests to Pinterest and does not use the Pinterest API.</li>
+              <li>No ads, analytics or tracking. No data is sold.</li>
+              <li>To activate, check and deactivate Pro, PinSignal sends only your license details to Freemius, our merchant of record.</li>
+            </ul>
+            <p style="margin-top:1.2rem;"><a href="https://carbcue-app.github.io/pinsignal-legal/privacy.html">Read the privacy policy</a></p>
+          </div>
+          <div>
+            <span class="eyebrow">PinSignal Pro</span>
+            <h2 style="margin-top:0.8rem;">Unlock Top Performing, Trending and more</h2>
+            <p class="pro-price">$7.99/month or $39/year · 14-day money-back guarantee</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">Add to Chrome</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="affiliate" class="affiliate">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Affiliate program</span>
+            <h2>Recommend PinSignal and earn 30%</h2>
+            <p>Share PinSignal with your audience of Pinterest creators, marketers and sellers, and earn a commission on the Pro payments they make in their first year.</p>
+          </div>
+          <div class="aff-grid">
+            <div class="aff-card">
+              <strong>30%</strong>
+              Commission on qualifying payments in the first year.
+            </div>
+            <div class="aff-card">
+              <strong>Free Pro</strong>
+              Affiliates get complimentary PinSignal Pro access.
+            </div>
+            <div class="aff-card">
+              <strong>$0 upfront</strong>
+              No fee to join the affiliate program.
+            </div>
+          </div>
+          <div class="aff-how">
+            <h3>How to apply</h3>
+            <ol>
+              <li>Open the Freemius Customer Portal and sign in or create an account.</li>
+              <li>Open <strong>Earn</strong> in the side menu, then click <strong>Become an Affiliate</strong> and choose <strong>PinSignal</strong>.</li>
+              <li>Fill in the short application and agree to the terms. Applications are reviewed manually; once approved you get your personal affiliate link by email.</li>
+            </ol>
+          </div>
+          <a class="btn btn-primary" href="https://customers.freemius.com/" target="_blank" rel="noopener">Apply in the Customer Portal</a>
+          <p class="aff-note">The PinSignal affiliate program is run through Freemius. Can’t find PinSignal under Earn, or having trouble signing in? <a class="aff-link" href="mailto:kwabe.g@gmail.com?subject=PinSignal%20affiliate%20application">Email us</a> and we’ll help you apply.</p>
+        </div>
+      </section>
     </main>
+
     <footer>
-      <p>&copy; 2026 Apps by Jackson. All rights reserved.</p>
+      <div class="wrap">
+        <p>© 2026 Apps by Jackson, LLC</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">Chrome Web Store</a>
+          <a href="https://carbcue-app.github.io/pinsignal-legal/privacy.html">Privacy policy</a>
+          <a href="https://carbcue-app.github.io/pinsignal-legal/support.html">Support</a>
+          <a href="#affiliate">Affiliates</a>
+        </nav>
+        <p class="disclaimer">PinSignal is not affiliated with, endorsed by or sponsored by Pinterest, and does not use the Pinterest API.</p>
+      </div>
     </footer>
   </body>
-  </html>
-
+</html>

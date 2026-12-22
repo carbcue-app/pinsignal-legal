@@ -91,6 +91,9 @@
       .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
       .hero p.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); margin-top: 1.1rem; max-width: 34rem; }
       .hero h1 { margin-top: 1rem; }
+      .hero-benefits { list-style: none; padding: 0; margin: 1.15rem 0 0; display: grid; gap: 0.45rem; max-width: 34rem; color: var(--navy); font-weight: 600; font-size: 1.02rem; }
+      .hero-benefits li { padding-left: 1.55rem; position: relative; }
+      .hero-benefits li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 800; }
       .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
       .hero-points { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; color: var(--muted); font-size: 0.95rem; }
       .hero-points li::before { content: "✓"; color: var(--teal); font-weight: 800; margin-right: 0.4rem; }
@@ -175,7 +178,7 @@
           <a href="#features">Features</a>
           <a href="#privacy">Privacy</a>
           <a href="#affiliate">Affiliates</a>
-          <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">Add to Chrome</a>
+          <a class="btn btn-primary cws-link" data-add-to-chrome href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe?utm_source=pinsignal_site&amp;utm_medium=landing" target="_blank" rel="noopener">Add to Chrome</a>
         </nav>
       </div>
     </header>
@@ -186,9 +189,14 @@
           <div>
             <span class="eyebrow">Chrome extension for Pinterest</span>
             <h1>Spot the pins gaining attention.</h1>
+            <ul class="hero-benefits">
+              <li>Rank scanned pins by saves</li>
+              <li>Show save counts and pin age as badges on loaded pins</li>
+              <li>Compare up to 3 pins side by side</li>
+            </ul>
             <p class="lede">PinSignal shows simple, local rankings from the Pinterest pin cards you choose to scan: Most Saved for free, plus Top Performing and Trending with Pro.</p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">
+              <a class="btn btn-primary cws-link" data-add-to-chrome href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe?utm_source=pinsignal_site&amp;utm_medium=landing" target="_blank" rel="noopener">
                 Add to Chrome
               </a>
               <a class="btn btn-secondary" href="#affiliate">Earn 30% as an affiliate</a>
@@ -316,7 +324,7 @@
             <ul class="checklist">
               <li>Your pin history and watchlist stay on your device (chrome.storage.local) and are never sent anywhere.</li>
               <li>PinSignal makes no extra requests to Pinterest and does not use the Pinterest API.</li>
-              <li>No ads, analytics or tracking. No data is sold.</li>
+              <li>The extension has no ads, analytics or tracking. No data is sold. The website may use Google conversion measurement for ad clicks once that is turned on.</li>
               <li>To activate, check and deactivate Pro, PinSignal sends only your license details to Freemius, our merchant of record.</li>
             </ul>
             <p style="margin-top:1.2rem;"><a href="https://carbcue-app.github.io/pinsignal-legal/privacy.html">Read the privacy policy</a></p>
@@ -326,7 +334,7 @@
             <h2 style="margin-top:0.8rem;">Unlock Top Performing, Trending and more</h2>
             <p class="pro-price">$7.99/month or $39/year · 14-day money-back guarantee</p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">Add to Chrome</a>
+              <a class="btn btn-primary cws-link" data-add-to-chrome href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe?utm_source=pinsignal_site&amp;utm_medium=landing" target="_blank" rel="noopener">Add to Chrome</a>
             </div>
           </div>
         </div>
@@ -371,7 +379,7 @@
       <div class="wrap">
         <p>© 2026 Apps by Jackson, LLC</p>
         <nav class="footer-links" aria-label="Footer">
-          <a href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe" target="_blank" rel="noopener">Chrome Web Store</a>
+          <a class="cws-link" href="https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe?utm_source=pinsignal_site&amp;utm_medium=landing" target="_blank" rel="noopener">Chrome Web Store</a>
           <a href="https://carbcue-app.github.io/pinsignal-legal/privacy.html">Privacy policy</a>
           <a href="https://carbcue-app.github.io/pinsignal-legal/support.html">Support</a>
           <a href="#affiliate">Affiliates</a>
@@ -379,5 +387,111 @@
         <p class="disclaimer">PinSignal is not affiliated with, endorsed by or sponsored by Pinterest, and does not use the Pinterest API.</p>
       </div>
     </footer>
+    <!--
+      Google tag config for Search ads measurement.
+      Leave every ID empty until you are ready: with no ID set, no Google tag loads.
+      Fill in a GA4 ID (G-...), a Google Ads ID (AW-...), or both.
+      For Ads conversion tracking, also set googleAdsConversionLabel.
+      See README.md for the exact steps.
+    -->
+    <script>
+      (function () {
+        var PINSIGNAL_GOOGLE_TAG = {
+          ga4MeasurementId: "",
+          googleAdsId: "",
+          googleAdsConversionLabel: ""
+        };
+
+        var CWS_BASE = "https://chromewebstore.google.com/detail/pinsignal/hlmmokiphhmhgpdmlegobbmiolpmpcpe";
+        var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+        var DEFAULT_UTM = { utm_source: "pinsignal_site", utm_medium: "landing" };
+
+        function incomingUtms() {
+          var params = new URLSearchParams(window.location.search);
+          var found = {};
+          var any = false;
+          for (var i = 0; i < UTM_KEYS.length; i++) {
+            var key = UTM_KEYS[i];
+            var value = params.get(key);
+            if (value) {
+              found[key] = value;
+              any = true;
+            }
+          }
+          return any ? found : DEFAULT_UTM;
+        }
+
+        function cwsUrl(utm) {
+          var url = new URL(CWS_BASE);
+          for (var i = 0; i < UTM_KEYS.length; i++) {
+            var key = UTM_KEYS[i];
+            if (utm[key]) url.searchParams.set(key, utm[key]);
+          }
+          return url.toString();
+        }
+
+        function applyCwsUtms(utm) {
+          var href = cwsUrl(utm);
+          var links = document.querySelectorAll("a.cws-link");
+          for (var i = 0; i < links.length; i++) {
+            links[i].setAttribute("href", href);
+          }
+        }
+
+        function loadGoogleTag(config) {
+          var ids = [];
+          if (config.ga4MeasurementId) ids.push(config.ga4MeasurementId);
+          if (config.googleAdsId) ids.push(config.googleAdsId);
+          if (!ids.length) return false;
+
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          for (var i = 0; i < ids.length; i++) {
+            window.gtag("config", ids[i]);
+          }
+
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ids[0]);
+          document.head.appendChild(script);
+          return true;
+        }
+
+        function trackAddToChrome(utm) {
+          if (typeof window.gtag !== "function") return;
+          var payload = {};
+          for (var i = 0; i < UTM_KEYS.length; i++) {
+            var key = UTM_KEYS[i];
+            if (utm[key]) payload[key] = utm[key];
+          }
+          if (PINSIGNAL_GOOGLE_TAG.ga4MeasurementId) {
+            window.gtag("event", "add_to_chrome", payload);
+          }
+          if (PINSIGNAL_GOOGLE_TAG.googleAdsId && PINSIGNAL_GOOGLE_TAG.googleAdsConversionLabel) {
+            var conversion = {
+              send_to: PINSIGNAL_GOOGLE_TAG.googleAdsId + "/" + PINSIGNAL_GOOGLE_TAG.googleAdsConversionLabel
+            };
+            for (var j = 0; j < UTM_KEYS.length; j++) {
+              var utmKey = UTM_KEYS[j];
+              if (utm[utmKey]) conversion[utmKey] = utm[utmKey];
+            }
+            window.gtag("event", "conversion", conversion);
+          }
+        }
+
+        var utm = incomingUtms();
+        applyCwsUtms(utm);
+        var tagLoaded = loadGoogleTag(PINSIGNAL_GOOGLE_TAG);
+        if (tagLoaded) {
+          var buttons = document.querySelectorAll("a[data-add-to-chrome]");
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].addEventListener("click", function () {
+              trackAddToChrome(utm);
+            });
+          }
+        }
+      })();
+    </script>
   </body>
 </html>
